@@ -6,13 +6,20 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 echo "==> swift build -c release"
-swift build -c release
+# Try a universal binary (Apple Silicon + Intel) when a full Xcode toolchain
+# is available; fall back to the host architecture with CLT-only setups.
+if swift build -c release --arch arm64 --arch x86_64 2>/dev/null; then
+    BIN=".build/apple/Products/Release/Macfu"
+else
+    swift build -c release
+    BIN=".build/release/Macfu"
+fi
 
 APP="build/Macfu.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-cp .build/release/Macfu "$APP/Contents/MacOS/Macfu"
+cp "$BIN" "$APP/Contents/MacOS/Macfu"
 
 cat > "$APP/Contents/Info.plist" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
