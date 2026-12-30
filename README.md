@@ -2,7 +2,7 @@
 
 **Macfus** — аналог [Rufus](https://rufus.ie) для macOS: создание загрузочных USB-накопителей из ISO/IMG-образов. Переносимое приложение — работает без установки, как `Rufus.exe` на Windows: достаточно скопировать `Macfu.app` на флешку или в любую папку и открыть.
 
-Rufus работает только на Windows (Win32 API). Macfu реализует тот же набор задач средствами macOS: `diskutil`, `hdiutil`, `dd`.
+Rufus работает только на Windows (Win32 API). Macfus реализует тот же набор задач средствами macOS: `diskutil`, `hdiutil`, `dd`.
 
 ## Возможности (перенесены из Rufus)
 
